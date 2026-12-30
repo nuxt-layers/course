@@ -1,0 +1,465 @@
+{
+  "schemaVersion": 1,
+  "profile": "conceptual",
+  "id": "course",
+  "name": "Course",
+  "description": "Owns versioned learning offerings, curricula, intended outcomes, prerequisites and assessment requirements independently of learners.",
+  "kind": "capability",
+  "subtype": "service",
+  "classification": "domain",
+  "ownership": "domain",
+  "designRecord": "docs/capabilities/course/capability-record.md",
+  "provides": [
+    {
+      "id": "course-definition",
+      "type": "service",
+      "description": "course definition within the stated ownership boundary."
+    },
+    {
+      "id": "curriculum-revision",
+      "type": "service",
+      "description": "curriculum revision within the stated ownership boundary."
+    },
+    {
+      "id": "learning-outcomes",
+      "type": "service",
+      "description": "learning outcomes within the stated ownership boundary."
+    },
+    {
+      "id": "course-publication",
+      "type": "service",
+      "description": "course publication within the stated ownership boundary."
+    },
+    {
+      "id": "offering-query",
+      "type": "service",
+      "description": "offering query within the stated ownership boundary."
+    },
+    {
+      "id": "course-transfer",
+      "type": "service",
+      "description": "Version-specific curriculum correspondence and authorised educational approval."
+    },
+    {
+      "id": "course-exchange",
+      "type": "service",
+      "description": "Bounded versioned import and export with scoped receipts."
+    },
+    {
+      "id": "course-jobs",
+      "type": "service",
+      "description": "Durable work, source reconciliation, cancellation and disposition."
+    },
+    {
+      "id": "course-report-source",
+      "type": "query",
+      "description": "Authorised bounded measures with coverage and provenance."
+    },
+    {
+      "id": "course-http",
+      "type": "http-api",
+      "description": "Authority-equivalent typed operation mappings."
+    },
+    {
+      "id": "course-errors",
+      "type": "errors",
+      "description": "Stable Course source error definitions."
+    },
+    {
+      "id": "course-events",
+      "type": "event",
+      "description": "Committed source facts and durable handoff."
+    },
+    {
+      "id": "course-settings",
+      "type": "configuration",
+      "description": "Course-owned setting declarations and effective policy view."
+    },
+    {
+      "id": "course-presentation",
+      "type": "presentation",
+      "description": "Optional native management and catalogue surfaces."
+    },
+    {
+      "id": "help-resources",
+      "type": "data",
+      "description": "Scoped contextual help contribution."
+    },
+    {
+      "id": "internationalisation-resources",
+      "type": "data",
+      "description": "Namespaced interface message resources."
+    },
+    {
+      "id": "course-diagnostics",
+      "type": "event",
+      "description": "Minimised diagnostic signals and health."
+    },
+    {
+      "id": "course-source-projection",
+      "type": "data",
+      "description": "Qualified source discovery projections."
+    }
+  ],
+  "requires": [
+    {
+      "id": "identity",
+      "interface": "standing-query",
+      "optional": false,
+      "scope": "Protected operations",
+      "rationale": "Current principal and scope standing."
+    },
+    {
+      "id": "identity",
+      "interface": "governance-facts",
+      "optional": false,
+      "scope": "Protected operations",
+      "rationale": "Current owning group and delegation context."
+    },
+    {
+      "id": "authentication",
+      "interface": "authentication-assertion",
+      "optional": false,
+      "scope": "Protected operations",
+      "rationale": "Verified caller and assurance."
+    },
+    {
+      "id": "authorisation",
+      "interface": "access-decision",
+      "optional": false,
+      "scope": "Protected operations",
+      "rationale": "Scoped server authorisation."
+    },
+    {
+      "id": "clock",
+      "interface": "current-time",
+      "optional": false,
+      "scope": "Timed and durable operations",
+      "rationale": "Qualified authoritative current time."
+    },
+    {
+      "id": "clock",
+      "interface": "temporal-validation",
+      "optional": false,
+      "scope": "Temporal inputs",
+      "rationale": "Validate temporal representations."
+    },
+    {
+      "id": "clock",
+      "interface": "temporal-arithmetic",
+      "optional": false,
+      "scope": "Temporal operations",
+      "rationale": "Canonical durations and effective windows."
+    },
+    {
+      "id": "random-signature",
+      "interface": "generate-uuid",
+      "optional": false,
+      "scope": "Owned identity",
+      "rationale": "Stable source identifiers."
+    },
+    {
+      "id": "cryptographic",
+      "interface": "content-digests",
+      "optional": false,
+      "scope": "Frozen revisions and receipts",
+      "rationale": "Canonical commitments."
+    },
+    {
+      "id": "error-normalisation",
+      "interface": "normalise-error",
+      "optional": false,
+      "scope": "All modes",
+      "rationale": "Source-safe error handling."
+    },
+    {
+      "id": "configuration",
+      "interface": "effective-settings",
+      "optional": false,
+      "scope": "Governed operations",
+      "rationale": "Qualified effective settings."
+    },
+    {
+      "id": "configuration",
+      "interface": "setting-change",
+      "optional": false,
+      "scope": "Settings management",
+      "rationale": "Source-owned setting changes."
+    },
+    {
+      "id": "audit",
+      "interface": "evidence-intake",
+      "optional": false,
+      "scope": "Mandatory accountability",
+      "rationale": "Independent evidence intake and custody."
+    },
+    {
+      "id": "publisher",
+      "interface": "publication-query",
+      "optional": true,
+      "scope": "Referenced publisher content",
+      "rationale": "Exact source version and access.",
+      "absenceMode": "Block affected material release or exposure; structured definitions remain."
+    },
+    {
+      "id": "media",
+      "interface": "media-reference-admission",
+      "optional": true,
+      "scope": "Referenced media",
+      "rationale": "Qualified reference admission.",
+      "absenceMode": "Block affected material release or exposure."
+    },
+    {
+      "id": "media",
+      "interface": "media-delivery",
+      "optional": true,
+      "scope": "Referenced media",
+      "rationale": "Source controlled material delivery.",
+      "absenceMode": "No material grant; preserve safe outline."
+    },
+    {
+      "id": "content-security",
+      "interface": "eligibility",
+      "optional": true,
+      "scope": "Applicable safety gating",
+      "rationale": "Qualified source safety eligibility.",
+      "absenceMode": "Hold affected exposure or publication."
+    },
+    {
+      "id": "moderation",
+      "interface": "moderation-decision",
+      "optional": true,
+      "scope": "Applicable moderation gating",
+      "rationale": "Qualified restriction decisions.",
+      "absenceMode": "Hold affected exposure."
+    },
+    {
+      "id": "legal-compliance",
+      "interface": "qualified-constraint",
+      "optional": true,
+      "scope": "Applicable legal constraints",
+      "rationale": "Qualified obligations and holds.",
+      "absenceMode": "Refuse affected disclosure or disposal."
+    },
+    {
+      "id": "privacy",
+      "interface": "disclosure-constraint",
+      "optional": true,
+      "scope": "Applicable privacy constraints",
+      "rationale": "Qualified purpose and disclosure.",
+      "absenceMode": "Refuse affected disclosure."
+    },
+    {
+      "id": "privacy",
+      "interface": "retention-coordination",
+      "optional": true,
+      "scope": "Applicable rights and disposition",
+      "rationale": "Qualified retention and disposal.",
+      "absenceMode": "Hold affected disposal."
+    },
+    {
+      "id": "verification",
+      "interface": "qualified-finding",
+      "optional": true,
+      "scope": "Recognition evidence",
+      "rationale": "Current verified external evidence.",
+      "absenceMode": "No verified recognition claim."
+    },
+    {
+      "id": "workflow",
+      "interface": "approval-outcome",
+      "optional": true,
+      "scope": "Required approval procedure",
+      "rationale": "Exact qualified approval outcome.",
+      "absenceMode": "Hold affected transition."
+    },
+    {
+      "id": "workflow",
+      "interface": "procedure-requirement-evidence",
+      "optional": true,
+      "scope": "Required procedure",
+      "rationale": "Verify applicable completion.",
+      "absenceMode": "Hold affected transition."
+    },
+    {
+      "id": "scheduler",
+      "interface": "schedule-registration",
+      "optional": true,
+      "scope": "Unattended work",
+      "rationale": "Durable due dispatch registration.",
+      "absenceMode": "Do not accept unattended work; authorised direct reconciliation remains."
+    },
+    {
+      "id": "scheduler",
+      "interface": "occurrence-dispatch",
+      "optional": true,
+      "scope": "Unattended work",
+      "rationale": "Invoke bounded work.",
+      "absenceMode": "Retain pending work and reconcile."
+    },
+    {
+      "id": "message-queue",
+      "interface": "message-handoff",
+      "optional": true,
+      "scope": "Distributed event mode",
+      "rationale": "Durable transport handoff.",
+      "absenceMode": "Persist pending outbox; no delivery claim."
+    },
+    {
+      "id": "logging",
+      "interface": "diagnostic-intake",
+      "optional": true,
+      "scope": "Selected technical diagnostics",
+      "rationale": "Safe diagnostic intake.",
+      "absenceMode": "Expose bounded diagnostic loss."
+    },
+    {
+      "id": "observability",
+      "interface": "signal-intake",
+      "optional": true,
+      "scope": "Selected operational telemetry",
+      "rationale": "Minimised signals.",
+      "absenceMode": "Local safe health remains."
+    },
+    {
+      "id": "integrations",
+      "interface": "provider-operation",
+      "optional": true,
+      "scope": "External LMS mode",
+      "rationale": "Provider-neutral operations.",
+      "absenceMode": "Native JSON remains; external mode unavailable."
+    },
+    {
+      "id": "integrations",
+      "interface": "connection-management",
+      "optional": true,
+      "scope": "External LMS mode",
+      "rationale": "Scoped provider connection.",
+      "absenceMode": "External mode unavailable."
+    },
+    {
+      "id": "caching",
+      "interface": "cache-read",
+      "optional": true,
+      "scope": "Optional projection acceleration",
+      "rationale": "Scoped cache reads.",
+      "absenceMode": "Read authoritative source."
+    },
+    {
+      "id": "caching",
+      "interface": "cache-write",
+      "optional": true,
+      "scope": "Optional projection acceleration",
+      "rationale": "Revision-fenced writes.",
+      "absenceMode": "Read authoritative source."
+    },
+    {
+      "id": "theme-manager",
+      "interface": "effective-theme",
+      "optional": true,
+      "scope": "Enabled presentation",
+      "rationale": "Shared theme.",
+      "absenceMode": "Headless operation remains."
+    },
+    {
+      "id": "ui",
+      "interface": "component-library",
+      "optional": true,
+      "scope": "Enabled presentation",
+      "rationale": "Shared accessible UI.",
+      "absenceMode": "Headless operation remains."
+    },
+    {
+      "id": "assessment",
+      "interface": "instrument-governance",
+      "optional": true,
+      "scope": "Referenced assessment instruments",
+      "rationale": "Validate exact versioned instrument references and source status; no learner result or marking access.",
+      "absenceMode": "Block release requiring instrument verification; native unlinked criteria and draft editing remain."
+    }
+  ],
+  "relationships": [
+    {
+      "target": "assessment",
+      "type": "information-exchange",
+      "rationale": "Cooperate through source-owned public boundaries; see canonical record."
+    },
+    {
+      "target": "enrolment",
+      "type": "information-exchange",
+      "rationale": "Cooperate through source-owned public boundaries; see canonical record."
+    },
+    {
+      "target": "training",
+      "type": "information-exchange",
+      "rationale": "Cooperate through source-owned public boundaries; see canonical record."
+    },
+    {
+      "target": "qualification",
+      "type": "information-exchange",
+      "rationale": "Cooperate through source-owned public boundaries; see canonical record."
+    },
+    {
+      "target": "publisher",
+      "type": "information-exchange",
+      "rationale": "Cooperate through source-owned public boundaries; see canonical record."
+    },
+    {
+      "target": "metadata",
+      "type": "information-exchange",
+      "rationale": "Cooperate through source-owned public boundaries; see canonical record."
+    },
+    {
+      "target": "events",
+      "type": "information-exchange",
+      "rationale": "Exchange authorised source-owned facts or contributions without transferring domain ownership; see canonical record."
+    },
+    {
+      "target": "booking",
+      "type": "information-exchange",
+      "rationale": "Exchange authorised source-owned facts or contributions without transferring domain ownership; see canonical record."
+    },
+    {
+      "target": "attendance",
+      "type": "information-exchange",
+      "rationale": "Exchange authorised source-owned facts or contributions without transferring domain ownership; see canonical record."
+    },
+    {
+      "target": "credentials",
+      "type": "information-exchange",
+      "rationale": "Exchange authorised source-owned facts or contributions without transferring domain ownership; see canonical record."
+    },
+    {
+      "target": "checkout",
+      "type": "information-exchange",
+      "rationale": "Exchange authorised source-owned facts or contributions without transferring domain ownership; see canonical record."
+    },
+    {
+      "target": "reporting",
+      "type": "information-exchange",
+      "rationale": "Exchange authorised source-owned facts or contributions without transferring domain ownership; see canonical record."
+    },
+    {
+      "target": "search",
+      "type": "information-exchange",
+      "rationale": "Exchange authorised source-owned facts or contributions without transferring domain ownership; see canonical record."
+    },
+    {
+      "target": "localisation",
+      "type": "information-exchange",
+      "rationale": "Exchange authorised source-owned facts or contributions without transferring domain ownership; see canonical record."
+    },
+    {
+      "target": "content-editor",
+      "type": "information-exchange",
+      "rationale": "Exchange authorised source-owned facts or contributions without transferring domain ownership; see canonical record."
+    }
+  ],
+  "governingDecisions": [
+    "ADR-0001",
+    "ADR-0012",
+    "ADR-0016",
+    "ADR-0019"
+  ],
+  "unresolvedRelationships": []
+}
